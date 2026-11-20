@@ -7,6 +7,7 @@ import bot_text
 from keyboards.main_kb import get_main_keyboard
 from utils.logger import logger
 
+
 async def register_handlers(bot: Bot):
     """Регистрирует эхо-обработчик"""
     # Этот обработчик ловит ВСЁ остальное
