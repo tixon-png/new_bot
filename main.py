@@ -21,7 +21,7 @@ async def main():
     # Порядок важен: echo должен быть последним!
     await chat_deolog.register_handlers(bot)
     await code.register_handlers(bot)
-    await moderation.register_handlers(bot)
+    # await moderation.register_handlers(bot)
     await start.register_handlers(bot)
     await games.register_handlers(bot)
     await echo.register_handlers(bot)
