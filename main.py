@@ -2,7 +2,7 @@ import asyncio
 from vkbottle.bot import Bot
 from config import BOT_TOKEN
 from utils.logger import logger
-from handlers import start, echo, games, code, moderation, chat_deolog
+from handlers import start, echo, games, code, moderation, chat_deolog, order
 
 async def main():
     """Основная функция запуска бота"""
@@ -19,9 +19,10 @@ async def main():
 
     # Регистрируем все обработчики
     # Порядок важен: echo должен быть последним!
+    await order.register_handlers(bot)
     await chat_deolog.register_handlers(bot)
     await code.register_handlers(bot)
-    # await moderation.register_handlers(bot)
+    #await moderation.register_handlers(bot)
     await start.register_handlers(bot)
     await games.register_handlers(bot)
     await echo.register_handlers(bot)
