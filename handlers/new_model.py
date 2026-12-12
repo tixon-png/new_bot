@@ -24,9 +24,9 @@ async def register_handlers(bot: Bot):
     async def order_start(message: Message):
         await bot.state_dispenser.set(message.peer_id, OrderForm.NAME)
         await message.answer("Как вас имя?")
-        
+    
     @bot.on.message(text=["отмена","выход"])
-    async def order_start(message: Message):
+    async def order_cancel(message: Message):  
         await bot.state_dispenser.delete(message.peer_id)
         await message.answer("Вы вышли из анкеты!")
 
