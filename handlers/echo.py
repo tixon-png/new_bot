@@ -4,7 +4,7 @@ sys.path.append(str(Path(__file__).parent.parent))
 from vkbottle.bot import Bot, Message
 from datetime import datetime
 import bot_text
-from keyboards.main_kb import get_main_keyboard
+# from keyboards.main_kb import get_main_keyboard
 from utils.logger import logger
 
 

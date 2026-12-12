@@ -5,7 +5,6 @@ sys.path.append(str(Path(__file__).parent.parent))
 from vkbottle.bot import Bot, Message
 from random import randint
 import bot_text
-from utils.logger import logger
 
 async def register_handlers(bot: Bot):
     """Регистрирует игровые обработчики"""

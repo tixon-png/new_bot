@@ -1,7 +1,7 @@
 import sys
 from pathlib import Path
 sys.path.append(str(Path(__file__).parent.parent))
-from keyboards.main_kb import get_main_keyboard
+# from keyboards.main_kb import get_main_keyboard
 from vkbottle.bot import Bot, Message
 import bot_text
 from utils.logger import logger
