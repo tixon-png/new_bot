@@ -28,3 +28,20 @@ async def register_handlers(bot: Bot):
                 await message.answer("Введите 1 или 2.")
         else:
             await message.answer("Пожалуйста, введите число после слова 'Бросок'.")
+            
+            
+    #         async def category_handler(message: Message):
+    # # Безопасно достаем payload (если его нет, будет пустой словарь)
+    # payload = message.payload or {}
+    
+    # # Проверяем, что это именно наш action
+    # if payload.get("action") != "category":
+    #     return
+    
+    # category = payload.get("value")
+    # if category == "study":
+    #     await message.answer("Вы выбрали категорию «Учёба»")
+    # elif category == "games":
+    #     await message.answer("Вы выбрали категорию «Игры»")
+    # else:
+    #     await message.answer("Неизвестная категория")

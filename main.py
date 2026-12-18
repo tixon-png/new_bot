@@ -2,7 +2,7 @@ import asyncio
 from vkbottle.bot import Bot
 from config import BOT_TOKEN
 from utils.logger import logger
-from handlers import start, echo, games, code, moderation, chat_deolog, order, new_model, profile, helper
+from handlers import start, echo, games, code, moderation, chat_deolog, order, new_model, profile, helper, payloud_start
 async def main():
     """Основная функция запуска бота"""
 
@@ -16,6 +16,7 @@ async def main():
 
     logger.info("🚀 Запуск бота...")
 
+    await payloud_start.register_handlers(bot)
     await start.register_handlers(bot)
     await chat_deolog.register_handlers(bot)
     await code.register_handlers(bot)

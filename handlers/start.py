@@ -3,6 +3,7 @@ from pathlib import Path
 sys.path.append(str(Path(__file__).parent.parent))
 # from keyboards.main_kb import get_main_keyboard
 from vkbottle.bot import Bot, Message
+from keyboards.keyboards2 import get_menu_kb
 import bot_text
 from utils.logger import logger
 
@@ -15,6 +16,12 @@ BAD_WORD_ANSWER = "🚫 Пожалуйста, не используйте так
 async def register_handlers(bot: Bot):
     """Регистрирует обработчики команд"""
 
+
+    @bot.on.message(text=["keyboard", "клавиатура", "меню"])
+    async def start_handler(message: Message):
+        await message.answer("Вот доступное меню!", keyboard = get_menu_kb())
+        
+            
     @bot.on.message(command="start")
     async def start_handler(message: Message):
         logger.info(f"Пользователь {message.from_id} вызвал /start")
@@ -51,8 +58,7 @@ async def register_handlers(bot: Bot):
             return
 
         if any(text.startswith(w) for w in GREETING_PREFIXES):
-            logger.info(f"Пользователь {message.from_id} поздоровался: {text}")
-            await message.answer(bot_text.START_MESSAGE, keyboard=get_main_keyboard())
+            await message.answer(bot_text.START_MESSAGE, keyboard=get_menu_kb())
             return
 
         return False
