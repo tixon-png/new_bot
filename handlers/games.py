@@ -1,47 +1,57 @@
+# handlers/games.py
 import sys
 from pathlib import Path
 sys.path.append(str(Path(__file__).parent.parent))
 
 from vkbottle.bot import Bot, Message
-from random import randint
-import bot_text
+from random import randint, choice
+
 
 async def register_handlers(bot: Bot):
-    """Регистрирует игровые обработчики"""
-    
+    """Игровые обработчики"""
+
+    # --- Кубик ---
     @bot.on.message(text=["Бросок", "Кубик", "бросок", "кубик"])
     async def roll_one_dice(message: Message):
         number = randint(1, 6)
-        await message.answer(bot_text.DICE_MESSAGE.format(number))
-    
+        await message.answer(f"🎲 Выпало: {number}")
+
     @bot.on.message(text=["Бросок <count>", "Кубик <count>"])
     async def handler_many_dice(message: Message, count: str):
         if count.isdigit():
             number = int(count)
-            if number > 2:
-                await message.answer("Максимум 2 кубика!")
+            if number == 1:
+                await message.answer(f" Выпало: {randint(1, 6)}")
             elif number == 2:
-                num1 = randint(1, 6)
-                num2 = randint(1, 6)
-                await message.answer(f"Выпало: {num1} и {num2}, сумма: {num1 + num2}")
+                a, b = randint(1, 6), randint(1, 6)
+                await message.answer(f" {a} и {b}\nСумма: {a + b}")
             else:
-                await message.answer("Введите 1 или 2.")
+                await message.answer("Максимум 2 кубика!")
         else:
-            await message.answer("Пожалуйста, введите число после слова 'Бросок'.")
-            
-            
-    #         async def category_handler(message: Message):
-    # # Безопасно достаем payload (если его нет, будет пустой словарь)
-    # payload = message.payload or {}
-    
-    # # Проверяем, что это именно наш action
-    # if payload.get("action") != "category":
-    #     return
-    
-    # category = payload.get("value")
-    # if category == "study":
-    #     await message.answer("Вы выбрали категорию «Учёба»")
-    # elif category == "games":
-    #     await message.answer("Вы выбрали категорию «Игры»")
-    # else:
-    #     await message.answer("Неизвестная категория")
+            await message.answer("Введи число после слова 'Бросок'")
+
+    @bot.on.message(payload={"game": "rps"})
+    async def rps_start(message: Message):
+        await message.answer(" Выбери: камень, ножницы или бумага")
+
+    @bot.on.message(
+        text=["камень", "ножницы", "бумага",
+              "Камень", "Ножницы", "Бумага",
+              "КАМЕНЬ", "НОЖНИЦЫ", "БУМАГА"]
+    )
+    async def rps_play(message: Message):
+        user = message.text.lower()
+        bot_choice = choice(["камень", "ножницы", "бумага"])
+
+        if user == bot_choice:
+            result = " Ничья!"
+        elif (user == "камень" and bot_choice == "ножницы") or \
+             (user == "ножницы" and bot_choice == "бумага") or \
+             (user == "бумага" and bot_choice == "камень"):
+            result = " Ты победил!"
+        else:
+            result = " Я победил!"
+
+        await message.answer(
+            f"Ты: {user}\nБот: {bot_choice}\n\n{result}"
+        )
