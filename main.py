@@ -16,16 +16,16 @@ async def main():
 
     logger.info("🚀 Запуск бота...")
 
-    await payloud_start.register_handlers(bot)
-    await games.register_handlers(bot)
-    await start.register_handlers(bot)
-    await moderation.register_handlers(bot)
-    await profile.register_handlers(bot)
-    await order.register_handlers(bot)
+    # await payloud_start.register_handlers(bot)
+    # await games.register_handlers(bot)
+    # await start.register_handlers(bot)
+    # await moderation.register_handlers(bot)
+    # await profile.register_handlers(bot)
+    # await order.register_handlers(bot)
     await chat_deolog.register_handlers(bot)
-    await new_model.register_handlers(bot)
-    await code.register_handlers(bot)
-    await echo.register_handlers(bot)
+    # await new_model.register_handlers(bot)
+    # await code.register_handlers(bot)
+    # await echo.register_handlers(bot)
        
     
 

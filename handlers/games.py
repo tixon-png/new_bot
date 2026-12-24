@@ -1,8 +1,7 @@
-# handlers/games.py
 import sys
 from pathlib import Path
 sys.path.append(str(Path(__file__).parent.parent))
-
+from keyboards import keyboards2
 from vkbottle.bot import Bot, Message
 from random import randint, choice
 
@@ -14,7 +13,7 @@ async def register_handlers(bot: Bot):
     @bot.on.message(text=["Бросок", "Кубик", "бросок", "кубик"])
     async def roll_one_dice(message: Message):
         number = randint(1, 6)
-        await message.answer(f"🎲 Выпало: {number}")
+        await message.answer(f"Выпало: {number}")
 
     @bot.on.message(text=["Бросок <count>", "Кубик <count>"])
     async def handler_many_dice(message: Message, count: str):
@@ -50,7 +49,7 @@ async def register_handlers(bot: Bot):
              (user == "бумага" and bot_choice == "камень"):
             result = " Ты победил!"
         else:
-            result = " Я победил!"
+            result = "Я победил!"
 
         await message.answer(
             f"Ты: {user}\nБот: {bot_choice}\n\n{result}"

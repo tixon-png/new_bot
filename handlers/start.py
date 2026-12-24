@@ -31,6 +31,11 @@ async def register_handlers(bot: Bot):
     async def help_handler(message: Message):
         logger.info(f"Пользователь {message.from_id} вызвал /help")
         await message.answer(bot_text.HELP_MESSAGE)
+        
+    @bot.on.message(payload="help")
+    async def help_handler(message: Message):
+        logger.info(f"Пользователь {message.from_id} вызвал /help")
+        await message.answer("Это не помощь вы попали не туда)")
 
     @bot.on.message(command="info")
     async def info_handler(message: Message):

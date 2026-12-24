@@ -8,6 +8,7 @@ def get_main_kb():
         Text("сыграть", payload={"game": "rps"}),
         color=KeyboardButtonColor.PRIMARY
     )
+    
     keyboard.add(
         Text("Помощь", payload={"action": "rules"}),
         color=KeyboardButtonColor.SECONDARY
